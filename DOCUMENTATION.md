@@ -6,7 +6,6 @@ You can see below the API reference of this module.
 Live information about the departures and arrivals at the International Airpot Avram Iancu Cluj.
 
 #### Params
-
 - **Number** `a`: Param descrpition.
 - **Number** `b`: Param descrpition.
 
