@@ -52,6 +52,7 @@
     "url": "https://github.com/IonicaBizau/airport-cluj/issues"
   },
   "dependencies": {
+    "cli-table": "^0.3.11",
     "scrape-it": "^6.1.0",
     "tilda": "^4.4.16"
   }

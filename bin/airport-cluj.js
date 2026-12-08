@@ -2,6 +2,7 @@
 "use strict";
 
 const Tilda = require("tilda")
+    , Table = require("cli-table")
     , airportCluj = require("..")
     ;
 
@@ -22,5 +23,20 @@ new Tilda(`${__dirname}/../package.json`, {
         console.log("Invalid type. Please use one of the following: arrivals, departures.");
         return;
     }
-    console.log(JSON.stringify(await airportCluj[action.options.type.value](action.options.type)))
+
+    const type = action.options.type.value
+        , flights = await airportCluj[type]()
+        , columns = type === "arrivals"
+            ? ["flight", "origin", "time", "status"]
+            : ["flight", "destination", "time", "status", "gate"]
+        , table = new Table({
+            head: columns.map(c => c.charAt(0).toUpperCase() + c.slice(1))
+          })
+        ;
+
+    flights.forEach(flight => {
+        table.push(columns.map(c => flight[c] || ""))
+    })
+
+    console.log(table.toString())
 });
